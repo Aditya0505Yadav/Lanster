@@ -46,7 +46,7 @@ DATABASE_PATH = DATA_DIR / "trials.db"     # our SQLite database (built from the
 # 3. THE DATA SOURCE  (ClinicalTrials.gov API v2 — public, no key needed)
 # ---------------------------------------------------------------------------
 API_URL = "https://clinicaltrials.gov/api/v2/studies"
-PAGE_SIZE = 100   # how many trials to ask for per request (the API allows up to 1000)
+PAGE_SIZE = 1000  # how many trials to ask for per request (1000 is the API's maximum)
 
 
 # ---------------------------------------------------------------------------

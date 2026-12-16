@@ -1,7 +1,8 @@
 # Python packages this project needs.
 # Install them with:  pip install -r requirements.txt
 
-# Step 2 (downloading trial data) needs this one:
-requests>=2.31
+# Step 2 (downloading + storing trial data) needs these:
+requests>=2.31      # to call the ClinicalTrials.gov API
+pandas>=2.0         # to tidy the data into a table and save it to SQLite
 
 # (We will add the LLM client and evaluation tools in later steps.)
