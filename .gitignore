@@ -1,0 +1,20 @@
+# --- Secrets: NEVER commit your API key ---
+.env
+
+# --- Generated data (not source code; rebuilt by running the scripts) ---
+# We keep the empty folders using .gitkeep, but ignore whatever goes inside.
+data/raw/*
+!data/raw/.gitkeep
+data/*.db
+
+# --- Python junk ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# --- Editor / OS files ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

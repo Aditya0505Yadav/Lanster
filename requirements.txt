@@ -1,0 +1,7 @@
+# Python packages this project needs.
+# Install them with:  pip install -r requirements.txt
+
+# Step 2 (downloading trial data) needs this one:
+requests>=2.31
+
+# (We will add the LLM client and evaluation tools in later steps.)
