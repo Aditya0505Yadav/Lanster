@@ -25,17 +25,28 @@ the scope is easy to find and change.
 
 ```
 Lanster/
-├── config.py          # every setting in one place (what data, where it goes)
+├── config.py          # every setting in one place (the control panel)
+├── ingest.py          # step 2: downloads trials and builds the database
+│
+├── helpers/           # small reusable building blocks (one job each)
+│   ├── api_client.py  #   fetch trials from ClinicalTrials.gov
+│   └── database.py    #   create / open / query the SQLite file
+│
+├── agent/             # the Q&A agent (router, SQL path, retrieval, synthesis)
+├── eval/              # the evaluation harness (labeled set, runner, report)
+│
 ├── data/
 │   ├── raw/           # untouched JSON from the API (git-ignored, rebuildable)
 │   └── trials.db      # SQLite database (git-ignored, rebuildable)
+│
 ├── requirements.txt   # Python packages
 ├── .env.example       # template for your LLM API key
 └── README.md
 ```
 
-The `ingest.py` script, and the `agent/` and `eval/` folders, arrive in later
-steps.
+The `helpers/`, `agent/` and `eval/` folders are set up now so the shape of the
+project is clear. Their files get written in the steps that follow — `ingest.py`
+and the helpers come next, in step 2.
 
 ## Setup
 
