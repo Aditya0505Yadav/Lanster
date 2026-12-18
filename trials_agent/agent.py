@@ -17,7 +17,9 @@ The notebook keeps `client` as a global; here `ask` takes a `client` argument
 so it can be unit-tested with a stub. If none is given it makes a real one.
 """
 import json
+import os
 from datetime import date
+from pathlib import Path
 
 from .tools import run_structured, run_exploratory, STATUSES
 from .validate import validate
@@ -77,6 +79,19 @@ cite trials by NCT id like (NCT05546411), and be concise.
 If the user asks which trials and the tool returned all of them, cite every one."""
 
 
+def _load_env():
+    """So `ask()` works from a .env file, the same way the notebook and the eval do.
+    Only used when no key is already in the environment."""
+    if os.environ.get("ANTHROPIC_API_KEY"):
+        return
+    env = Path(__file__).resolve().parent.parent / ".env"
+    if env.exists():
+        for line in env.read_text().splitlines():
+            line = line.strip()
+            if line.startswith("ANTHROPIC_API_KEY=") and not line.startswith("#"):
+                os.environ["ANTHROPIC_API_KEY"] = line.split("=", 1)[1].strip().strip('"').strip("'")
+
+
 def run_tool(name, args):
     """Run the tool Claude picked. A rejected call goes back to Claude as an error."""
     try:
@@ -93,6 +108,7 @@ def run_tool(name, args):
 def ask(question, client=None, model=MODEL, max_steps=4, trace=None):
     """Answer one question. Pass trace=[] to record which tools were called."""
     if client is None:
+        _load_env()
         from anthropic import Anthropic
         client = Anthropic()
 

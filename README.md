@@ -31,11 +31,23 @@ ANTHROPIC_API_KEY=sk-ant-...
 `.env` is git-ignored, so the key is never committed. (The notebook and the eval
 both read it from there.)
 
-**Ask the agent one question:**
+**Ask the agent a question** — just pass it in quotes:
 
 ```bash
-python -c "from trials_agent import ask; print(ask('How many Phase 3 breast cancer trials are recruiting?'))"
+python -m trials_agent "How many Phase 3 breast cancer trials are recruiting?"
 ```
+
+Try the different question shapes — each one exercises a different path:
+
+```bash
+python -m trials_agent "Which recruiting Phase 3 breast cancer trials mention olaparib?"
+python -m trials_agent "What's the general approach to treating pancreatic cancer in trials right now?"
+python -m trials_agent "How many lung cancer trials are there?"   # out of scope — it says so
+python -m trials_agent "Tell me about the trials."                # too vague — it asks back
+```
+
+Or from Python: `from trials_agent import ask; print(ask("..."))`. Either way it
+reads your key from `.env` automatically. One question costs about a cent.
 
 **Run the evaluation (the one command the brief asks for):**
 
@@ -94,6 +106,10 @@ and repeats until Claude stops calling tools. That last message is the answer. S
 real question is at least two model calls (decide, then answer), and Claude can take
 more than one step when it needs to. Out-of-scope and ambiguous questions get no tool
 call at all — the agent just says so.
+
+A question that needs both tools (a count *and* a summary) works too: Claude can call
+both in one turn or one after another, and the loop collects every trial before it
+writes the answer. `WRITEUP.md` has the full walkthrough of the orchestration.
 
 **The text-to-SQL guardrail.** Because the model sends fields and not SQL, I validate
 every field against a fixed allow-list before anything touches the database, then build

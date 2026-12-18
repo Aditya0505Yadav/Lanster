@@ -1,5 +1,39 @@
 # Write-up
 
+## How it works (orchestration)
+
+One model, two tools, a loop I wrote by hand — not a framework, and not one big
+prompt pretending to be an agent. Every question runs three phases:
+
+1. **Decide** — Claude reads the question and either picks a tool or answers with no
+   tool at all (out-of-scope and ambiguous questions never touch the database).
+2. **Retrieve / query** — my code runs the tool it chose: `query_trials` for counts
+   and filters, `search_trials` for open questions. Claude sends fields, never SQL,
+   and the guardrail validates them before anything runs.
+3. **Synthesize** — the result goes back to Claude, which writes the cited answer.
+   A code-based citation check then confirms every NCT id it used was really returned.
+
+So every real answer is at least two model calls (decide, then synthesize), which is
+the point of the loop over a single prompt.
+
+**When a question needs both tools** — e.g. *"how many breast cancer trials use
+immunotherapy, and what's the general approach?"* needs a count **and** a summary. The
+loop handles this two ways, and the model picks:
+
+- **Same turn (parallel):** Claude emits two tool calls at once; my code runs both and
+  sends both results back together.
+- **Across turns (sequential):** Claude calls one tool, reads the result, then calls
+  the next — count first, then search to describe what it counted.
+
+Either way the loop keeps every trial each tool returned in one list and synthesizes
+from all of it at the end; it stops after 4 steps as a backstop. Both paths have unit
+tests in `tests/test_agent.py`.
+
+**Why one model with tools and not multiple agents:** the coordination this task needs
+— choose a tool, maybe call another, then answer — is exactly what a ~40-line loop
+gives me, and I can read and debug all of it. A multi-agent framework would make those
+decisions for me, which is the failure mode the brief warns about.
+
 ## Results
 
 The baseline run was **98% overall** (42 of 43 questions), on `claude-sonnet-5-5`,
