@@ -1,0 +1,9 @@
+.env
+.ipynb_checkpoints/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# 65 MB raw download; regenerate with `python -m trials_agent.ingest`.
+# The small data/trials.db is committed so the agent and tests run out of the box.
+data/trials_raw.json

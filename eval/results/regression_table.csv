@@ -1,0 +1,10 @@
+,baseline,phase_exact_match,low_result_cap,no_search_tool,weak_prompt
+Overall pass rate %,98,86,86,91,86
+Count accuracy %,92,58,92,92,92
+List accuracy %,100,88,38,100,88
+Open-question pass %,100,100,100,50,100
+Abstention accuracy %,100,100,100,100,76
+Tool routing %,100,100,100,86,91
+Over-refusal rate %,0,0,0,0,0
+Quietly wrong rate %,2,14,14,9,14
+Invented citations,0,0,0,0,0
